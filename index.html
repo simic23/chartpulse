@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ChartPulse — Local-First Trade Journal &amp; Risk Calculator for TradingView</title>
+  <meta
+    name="description"
+    content="Privacy-first Chrome extension for TradingView users: local-first trade journal, position-size calculator, daily drawdown guard, local price alerts, and Monte Carlo backtest analytics."
+  />
+  <!-- TradingView-native dark palette: #131722 background, #1E222D cards, #2962FF accent, #089981 profit -->
+  <style>
+    :root {
+      --bg: #131722;
+      --surface: #1e222d;
+      --surface-hover: #2a2e39;
+      --border: #363a45;
+      --accent: #2962ff;
+      --accent-hover: #1e53e5;
+      --green: #089981;
+      --amber: #ff9800;
+      --text: #d1d4dc;
+      --muted: #8a8f9e;
+      --white: #ffffff;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a { color: #5b8cff; text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    .container {
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* Top navigation bar */
+    header {
+      border-bottom: 1px solid var(--border);
+      background: rgba(19, 23, 34, 0.92);
+      position: sticky;
+      top: 0;
+      backdrop-filter: blur(8px);
+      z-index: 10;
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 64px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      font-size: 18px;
+      color: var(--white);
+      letter-spacing: -0.02em;
+    }
+
+    .brand-badge {
+      width: 28px;
+      height: 28px;
+      border-radius: 7px;
+      background: var(--accent);
+      display: grid;
+      place-items: center;
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--white);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 22px;
+      font-size: 14px;
+    }
+
+    .nav-links a { color: var(--text); }
+    .nav-links a:hover { color: var(--white); text-decoration: none; }
+
+    /* Hero section */
+    .hero {
+      padding: 72px 0 56px;
+      text-align: center;
+    }
+
+    .pill {
+      display: inline-block;
+      padding: 5px 12px;
+      border-radius: 999px;
+      border: 1px solid rgba(41, 98, 255, 0.45);
+      background: rgba(41, 98, 255, 0.14);
+      color: #82aaff;
+      font-size: 12px;
+      font-weight: 600;
+      margin-bottom: 20px;
+    }
+
+    h1 {
+      font-size: clamp(30px, 5vw, 46px);
+      line-height: 1.15;
+      color: var(--white);
+      letter-spacing: -0.03em;
+      max-width: 780px;
+      margin: 0 auto 18px;
+    }
+
+    .hero p {
+      max-width: 660px;
+      margin: 0 auto 28px;
+      color: var(--muted);
+      font-size: 16px;
+    }
+
+    .cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 12px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 12px 22px;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 14px;
+      border: 1px solid transparent;
+      transition: background 0.15s ease, border-color 0.15s ease;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: var(--white);
+    }
+    .btn-primary:hover { background: var(--accent-hover); text-decoration: none; }
+
+    .btn-secondary {
+      background: var(--surface);
+      border-color: var(--border);
+      color: var(--text);
+    }
+    .btn-secondary:hover { background: var(--surface-hover); color: var(--white); text-decoration: none; }
+
+    /* Section layout */
+    section { padding: 48px 0; }
+
+    h2 {
+      font-size: 24px;
+      color: var(--white);
+      margin-bottom: 10px;
+      letter-spacing: -0.02em;
+    }
+
+    .section-sub {
+      color: var(--muted);
+      font-size: 15px;
+      margin-bottom: 28px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 16px;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 18px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 22px;
+    }
+
+    .card h3 {
+      color: var(--white);
+      font-size: 16px;
+      margin-bottom: 8px;
+    }
+
+    .card p {
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    /* Pricing cards */
+    .price-card.featured {
+      border-color: rgba(41, 98, 255, 0.7);
+      background: linear-gradient(180deg, rgba(41, 98, 255, 0.14) 0%, var(--surface) 100%);
+    }
+
+    .price-row {
+      display: flex;
+      align-items: baseline;
+      gap: 8px;
+      margin: 12px 0 4px;
+    }
+
+    .price-num {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 28px;
+      font-weight: 700;
+      color: var(--white);
+    }
+
+    .price-unit {
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .save-tag {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 6px;
+      background: rgba(8, 153, 129, 0.2);
+      color: var(--green);
+      font-size: 11px;
+      font-weight: 700;
+      margin-left: 6px;
+    }
+
+    .feature-list {
+      list-style: none;
+      margin-top: 16px;
+      display: grid;
+      gap: 8px;
+      font-size: 14px;
+    }
+
+    .feature-list li::before {
+      content: "✓ ";
+      color: var(--green);
+      font-weight: 700;
+    }
+
+    /* Compliance / Read-Only Notice */
+    .notice {
+      background: rgba(8, 153, 129, 0.08);
+      border: 1px solid rgba(8, 153, 129, 0.35);
+      border-radius: 12px;
+      padding: 20px 22px;
+      font-size: 14px;
+      color: var(--text);
+    }
+
+    .notice strong { color: var(--white); }
+
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 32px 0 48px;
+      margin-top: 24px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 16px;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <a href="./" class="brand">
+        <span class="brand-badge">CP</span>
+        <span>ChartPulse</span>
+      </a>
+      <nav class="nav-links">
+        <a href="#features">Features</a>
+        <a href="#pricing">Pricing</a>
+        <a href="./privacy.html">Privacy Policy</a>
+        <a href="#contact">Support</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Hero -->
+    <section class="hero">
+      <div class="pill">Chrome Manifest V3 · 100% Local-First · Read-Only</div>
+      <h1>Local-First Trade Journal &amp; Risk Calculator for TradingView</h1>
+      <p>
+        Log manual trades with WebP chart snapshots in seconds, calculate exact position sizes
+        across FX, metals, indices, and crypto, monitor daily drawdown limits, and analyze your
+        historical logs — all stored privately in your own browser.
+      </p>
+      <div class="cta-row">
+        <a href="#pricing" class="btn btn-primary">Start 30-Day Free Pro Trial</a>
+        <a href="./privacy.html" class="btn btn-secondary">Read Privacy Policy</a>
+      </div>
+    </section>
+
+    <!-- Features -->
+    <section id="features">
+      <h2>Built for Disciplined Journaling &amp; Risk Review</h2>
+      <p class="section-sub">
+        Zero external backend servers for your journal data. Everything runs directly in Chrome.
+      </p>
+      <div class="grid-3">
+        <div class="card">
+          <h3>3-Second Trade Clipper</h3>
+          <p>
+            Capture your TradingView chart as a compressed local WebP screenshot, record entry,
+            stop loss, take profit, setup tags, emotions, and pre-trade checklist rules.
+          </p>
+        </div>
+        <div class="card">
+          <h3>Exact Position-Size Calculator</h3>
+          <p>
+            Supports FX pairs, cross-currency FX conversion, metals (XAU/XAG), indices, oil,
+            crypto, and custom broker instrument specs with strict floor lot rounding.
+          </p>
+        </div>
+        <div class="card">
+          <h3>Daily Drawdown &amp; Consistency Guard</h3>
+          <p>
+            Track daily realized PnL against your own account limits and reset timezone, with
+            optional 1-click presets for common evaluation account rules.
+          </p>
+        </div>
+        <div class="card">
+          <h3>Local Browser Price Alerts</h3>
+          <p>
+            Arm price-cross and price-zone alerts evaluated locally while your chart is open,
+            with Chrome notifications, sound chimes, and optional BYOK Telegram/Discord delivery.
+          </p>
+        </div>
+        <div class="card">
+          <h3>CSV Import &amp; Full Vault Backup</h3>
+          <p>
+            Import broker CSV exports (EU/US formats and MT4/MT5 dates) with deduplication, and
+            export your complete local vault as JSON or formula-safe CSV anytime.
+          </p>
+        </div>
+        <div class="card">
+          <h3>Monte Carlo &amp; Session Analytics</h3>
+          <p>
+            Run 1,000-iteration local Monte Carlo simulations, slippage stress tests, and
+            session/weekday heatmaps on your own historical trade logs or Strategy Tester CSVs.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Pricing -->
+    <section id="pricing">
+      <h2>Simple, Transparent Pricing</h2>
+      <p class="section-sub">
+        Start free forever, or try ChartPulse Pro free for 30 days. Your local data is never locked
+        or deleted if you cancel.
+      </p>
+      <div class="grid-2">
+        <div class="card price-card">
+          <h3>ChartPulse Free</h3>
+          <div class="price-row">
+            <span class="price-num">€0</span>
+            <span class="price-unit">forever</span>
+          </div>
+          <p>Everything you need for daily local-first trade journaling.</p>
+          <ul class="feature-list">
+            <li>Unlimited trades in local IndexedDB journal</li>
+            <li>1 active trading account profile</li>
+            <li>Up to 5 active local browser price alerts</li>
+            <li>Position size calculator &amp; Daily Drawdown Guard</li>
+            <li>Broker CSV import, CSV export &amp; full local JSON backup</li>
+          </ul>
+        </div>
+
+        <div class="card price-card featured">
+          <h3>ChartPulse Pro <span class="save-tag">30-Day Free Trial</span></h3>
+          <div class="price-row">
+            <span class="price-num">€12.99</span>
+            <span class="price-unit">/ month (+ VAT where applicable)</span>
+          </div>
+          <div class="price-row" style="margin-top: 2px;">
+            <span class="price-num" style="font-size: 20px;">€99.99</span>
+            <span class="price-unit">/ year (+ VAT) <span class="save-tag">Save 36%</span></span>
+          </div>
+          <p>For active traders managing multiple accounts and deep statistical review.</p>
+          <ul class="feature-list">
+            <li>Unlimited trading accounts &amp; unlimited local alerts</li>
+            <li>1,000-run local Monte Carlo &amp; Slippage Stress testing</li>
+            <li>Prop Challenge Simulator &amp; Multi-Strategy Compare</li>
+            <li>BYOK integrations: Notion, Google Sheets, Telegram &amp; Discord</li>
+            <li>License activation on up to 2 Chrome browsers (Polar checkout)</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Transparency & Compliance Notice -->
+    <section>
+      <div class="notice">
+        <strong>Important Software Notice:</strong> ChartPulse is strictly a read-only personal
+        journaling, calculation, and statistical review utility. It does <strong>not</strong>
+        execute trades, does <strong>not</strong> connect to brokerage accounts, does
+        <strong>not</strong> provide financial advice or trading signals, and is
+        <strong>not</strong> a trading bot. ChartPulse is an independent product and is not
+        affiliated with or endorsed by TradingView, Inc.
+      </div>
+    </section>
+
+    <!-- Contact / Support -->
+    <section id="contact">
+      <h2>Support &amp; Billing</h2>
+      <p class="section-sub">
+        Questions about ChartPulse, bug reports, or license/subscription assistance? Reach out
+        anytime:
+      </p>
+      <div class="card">
+        <p style="color: var(--text);">
+          <strong>Support Email:</strong>
+          <a href="mailto:i.simic023@gmail.com">i.simic023@gmail.com</a>
+        </p>
+        <p style="margin-top: 8px;">
+          Payments, invoices, VAT handling, and subscription management are processed securely by
+          <strong>Polar</strong> (Merchant of Record).
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <div>© 2026 ChartPulse · Independent local-first Chrome extension</div>
+      <div style="display: flex; gap: 18px;">
+        <a href="./privacy.html">Privacy Policy</a>
+        <a href="mailto:i.simic023@gmail.com">i.simic023@gmail.com</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
