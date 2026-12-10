@@ -6,14 +6,13 @@
   <title>Privacy Policy — ChartPulse</title>
   <meta
     name="description"
-    content="Privacy Policy for the ChartPulse Chrome Extension. 100% local-first trade journal with zero telemetry and no backend storage of user trade data."
+    content="Privacy Policy for the ChartPulse Chrome Extension. 100% free, local-first trade journal with zero telemetry and zero backend data collection."
   />
   <style>
     :root {
       --bg: #131722;
       --surface: #1e222d;
       --border: #363a45;
-      --accent: #2962ff;
       --text: #d1d4dc;
       --muted: #8a8f9e;
       --white: #ffffff;
@@ -31,45 +30,13 @@
     a { color: #5b8cff; text-decoration: none; }
     a:hover { text-decoration: underline; }
 
-    .container {
-      max-width: 780px;
-      margin: 0 auto;
-      padding: 40px 24px 72px;
-    }
-
-    .back {
-      display: inline-block;
-      margin-bottom: 24px;
-      font-size: 14px;
-    }
-
-    h1 {
-      color: var(--white);
-      font-size: 32px;
-      margin-bottom: 8px;
-      letter-spacing: -0.02em;
-    }
-
-    .updated {
-      color: var(--muted);
-      font-size: 13px;
-      margin-bottom: 32px;
-    }
-
-    h2 {
-      color: var(--white);
-      font-size: 19px;
-      margin: 28px 0 10px;
-    }
-
-    p, li {
-      font-size: 15px;
-      color: var(--text);
-      margin-bottom: 10px;
-    }
-
+    .container { max-width: 780px; margin: 0 auto; padding: 40px 24px 72px; }
+    .back { display: inline-block; margin-bottom: 24px; font-size: 14px; }
+    h1 { color: var(--white); font-size: 32px; margin-bottom: 8px; letter-spacing: -0.02em; }
+    .updated { color: var(--muted); font-size: 13px; margin-bottom: 32px; }
+    h2 { color: var(--white); font-size: 19px; margin: 28px 0 10px; }
+    p, li { font-size: 15px; color: var(--text); margin-bottom: 10px; }
     ul { padding-left: 22px; margin-bottom: 12px; }
-
     .card {
       background: var(--surface);
       border: 1px solid var(--border);
@@ -77,7 +44,6 @@
       padding: 20px 22px;
       margin: 18px 0;
     }
-
     code {
       font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
       font-size: 13px;
@@ -93,71 +59,55 @@
     <a href="./" class="back">← Back to ChartPulse</a>
 
     <h1>Privacy Policy</h1>
-    <p class="updated">Effective Date: December 9, 2026</p>
+    <p class="updated">Effective Date: December 10, 2026</p>
 
     <div class="card">
-      <strong>Short version:</strong> ChartPulse is a <strong>100% local-first</strong> Chrome
+      <strong>Short version:</strong> ChartPulse is a <strong>100% free, local-first</strong> Chrome
       extension. Your trade logs, notes, screenshots, risk profiles, and alerts are stored
       exclusively on your own device in Chrome's local storage (<code>IndexedDB</code> and
-      <code>chrome.storage.local</code>). We do not operate a backend database for your trading
-      data, we do not track your browsing activity, and we do not sell or share user data.
+      <code>chrome.storage.local</code>). We operate zero backend servers, collect zero personal
+      data, run zero telemetry or analytics, and never sell or share user data.
     </div>
 
     <h2>1. Data Stored Locally on Your Device</h2>
-    <p>When you use ChartPulse, the following data is stored strictly inside your browser:</p>
+    <p>When you use ChartPulse, all data stays strictly inside your own browser:</p>
     <ul>
       <li>Trade journal entries, setup tags, emotion tags, notes, and compressed WebP chart screenshots.</li>
       <li>Account profiles, risk settings, custom instrument specs, and local price alerts.</li>
       <li>Imported CSV backtest snapshots and daily bias notes.</li>
-      <li>Optional integration credentials (BYOK tokens/webhooks for Notion, Google Sheets, Telegram, or Discord) if you choose to configure them.</li>
-      <li>Your Polar license key and activation ID (if you activate ChartPulse Pro).</li>
+      <li>Optional BYOK integration credentials (tokens/webhooks for Notion, Google Sheets, Telegram, or Discord) if you choose to configure them.</li>
     </ul>
     <p>
       You can export your complete local vault at any time (with API tokens excluded by default)
       or permanently delete all local data by clearing extension storage or uninstalling ChartPulse.
     </p>
 
-    <h2>2. Data Sent to External Services</h2>
-    <p>ChartPulse has no analytics, telemetry, or advertising trackers. External network requests occur only in two user-initiated cases:</p>
+    <h2>2. External Network Requests</h2>
+    <p>ChartPulse makes <strong>zero</strong> network requests by default. External requests happen only if you explicitly configure optional BYOK integrations:</p>
     <ul>
       <li>
-        <strong>License Verification (Polar):</strong> If you enter a ChartPulse Pro license key,
-        the extension communicates directly with Polar's public license-key API
-        (<code>https://api.polar.sh</code>) to activate, periodically validate (every 24 hours),
-        or deactivate your license key. Only your license key, organization ID, benefit ID, and
-        activation ID are transmitted. Payment processing and billing details are handled directly
-        by Polar as Merchant of Record.
-      </li>
-      <li>
-        <strong>Optional BYOK Integrations (Pro):</strong> Only if you explicitly enter your own
-        credentials and grant optional host permissions, the extension sends your chosen trade or
-        alert payloads directly from your browser to <code>api.notion.com</code>,
+        <strong>Optional BYOK Integrations:</strong> Only if you enter your own credentials and
+        grant Chrome's optional host permissions, the extension sends your chosen trade or alert
+        payloads directly from your browser to <code>api.notion.com</code>,
         <code>script.google.com</code>, <code>api.telegram.org</code>, or <code>discord.com</code>.
-        ChartPulse never intercepts or proxies these credentials.
+        ChartPulse never intercepts, logs, or proxies these credentials.
       </li>
     </ul>
 
     <h2>3. Browser Permissions Used</h2>
     <ul>
-      <li><code>storage</code>: Stores preferences, license state, and settings locally.</li>
-      <li><code>activeTab</code>: Captures a screenshot of the active TradingView tab only when you trigger the Trade Clipper or Chart Card action.</li>
+      <li><code>storage</code>: Stores preferences, custom specs, and settings locally.</li>
+      <li><code>activeTab</code>: Captures a screenshot of the active TradingView tab only when you manually trigger the Trade Clipper or Copy Chart Card action.</li>
       <li><code>sidePanel</code>: Displays the ChartPulse Side Panel workspace inside Chrome.</li>
-      <li><code>alarms</code>: Schedules daily background license validation for Pro users.</li>
-      <li><code>notifications</code>: Displays Chrome notifications when a local price alert triggers.</li>
-      <li><code>*://*.tradingview.com/*</code>: Read-only access to display the floating Mini-Dock and read visible chart symbol, timeframe, and price values. ChartPulse never executes trades or modifies TradingView accounts.</li>
+      <li><code>notifications</code>: Displays local Chrome desktop notifications when a user-created price alert triggers.</li>
+      <li><code>*://*.tradingview.com/*</code>: Strictly read-only access to mount the floating Mini-Dock and read visible chart symbol, timeframe, and price values. ChartPulse never executes trades or modifies TradingView accounts.</li>
     </ul>
 
-    <h2>4. Data Retention &amp; Deletion</h2>
+    <h2>4. Contact</h2>
     <p>
-      Because ChartPulse does not store your journal data on external servers, you retain full
-      control at all times. If a Pro subscription expires or is canceled, your local data is
-      never locked or deleted.
-    </p>
-
-    <h2>5. Contact</h2>
-    <p>
-      If you have questions about this Privacy Policy or your data, contact us at
-      <a href="mailto:i.simic023@gmail.com">i.simic023@gmail.com</a>.
+      If you have questions about this Privacy Policy or ChartPulse, reach out via
+      <a href="https://github.com/simic23" target="_blank" rel="noopener noreferrer">GitHub (@simic23)</a>
+      or <a href="https://t.me/simic23" target="_blank" rel="noopener noreferrer">Telegram (@simic23)</a>.
     </p>
   </main>
 </body>

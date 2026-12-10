@@ -3,12 +3,11 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ChartPulse — Local-First Trade Journal &amp; Risk Calculator for TradingView</title>
+  <title>ChartPulse — 100% Free Local-First Trade Journal &amp; Risk Calculator for TradingView</title>
   <meta
     name="description"
-    content="Privacy-first Chrome extension for TradingView users: local-first trade journal, position-size calculator, daily drawdown guard, local price alerts, and Monte Carlo backtest analytics."
+    content="100% free, privacy-first Chrome extension for TradingView users: local-first trade journal, position-size calculator, daily drawdown guard, local price alerts, and Monte Carlo backtest analytics."
   />
-  <!-- TradingView-native dark palette: #131722 background, #1E222D cards, #2962FF accent, #089981 profit -->
   <style>
     :root {
       --bg: #131722;
@@ -18,7 +17,6 @@
       --accent: #2962ff;
       --accent-hover: #1e53e5;
       --green: #089981;
-      --amber: #ff9800;
       --text: #d1d4dc;
       --muted: #8a8f9e;
       --white: #ffffff;
@@ -37,13 +35,8 @@
     a { color: #5b8cff; text-decoration: none; }
     a:hover { text-decoration: underline; }
 
-    .container {
-      max-width: 980px;
-      margin: 0 auto;
-      padding: 0 24px;
-    }
+    .container { max-width: 980px; margin: 0 auto; padding: 0 24px; }
 
-    /* Top navigation bar */
     header {
       border-bottom: 1px solid var(--border);
       background: rgba(19, 23, 34, 0.92);
@@ -82,28 +75,19 @@
       color: var(--white);
     }
 
-    .nav-links {
-      display: flex;
-      gap: 22px;
-      font-size: 14px;
-    }
-
+    .nav-links { display: flex; gap: 22px; font-size: 14px; }
     .nav-links a { color: var(--text); }
     .nav-links a:hover { color: var(--white); text-decoration: none; }
 
-    /* Hero section */
-    .hero {
-      padding: 72px 0 56px;
-      text-align: center;
-    }
+    .hero { padding: 72px 0 56px; text-align: center; }
 
     .pill {
       display: inline-block;
       padding: 5px 12px;
       border-radius: 999px;
-      border: 1px solid rgba(41, 98, 255, 0.45);
-      background: rgba(41, 98, 255, 0.14);
-      color: #82aaff;
+      border: 1px solid rgba(8, 153, 129, 0.45);
+      background: rgba(8, 153, 129, 0.14);
+      color: #34d399;
       font-size: 12px;
       font-weight: 600;
       margin-bottom: 20px;
@@ -125,12 +109,7 @@
       font-size: 16px;
     }
 
-    .cta-row {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      gap: 12px;
-    }
+    .cta-row { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
 
     .btn {
       display: inline-flex;
@@ -144,116 +123,20 @@
       transition: background 0.15s ease, border-color 0.15s ease;
     }
 
-    .btn-primary {
-      background: var(--accent);
-      color: var(--white);
-    }
+    .btn-primary { background: var(--accent); color: var(--white); }
     .btn-primary:hover { background: var(--accent-hover); text-decoration: none; }
-
-    .btn-secondary {
-      background: var(--surface);
-      border-color: var(--border);
-      color: var(--text);
-    }
+    .btn-secondary { background: var(--surface); border-color: var(--border); color: var(--text); }
     .btn-secondary:hover { background: var(--surface-hover); color: var(--white); text-decoration: none; }
 
-    /* Section layout */
     section { padding: 48px 0; }
+    h2 { font-size: 24px; color: var(--white); margin-bottom: 10px; letter-spacing: -0.02em; }
+    .section-sub { color: var(--muted); font-size: 15px; margin-bottom: 28px; }
 
-    h2 {
-      font-size: 24px;
-      color: var(--white);
-      margin-bottom: 10px;
-      letter-spacing: -0.02em;
-    }
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; }
+    .card { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 22px; }
+    .card h3 { color: var(--white); font-size: 16px; margin-bottom: 8px; }
+    .card p { color: var(--muted); font-size: 14px; }
 
-    .section-sub {
-      color: var(--muted);
-      font-size: 15px;
-      margin-bottom: 28px;
-    }
-
-    .grid-3 {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-      gap: 16px;
-    }
-
-    .grid-2 {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-      gap: 18px;
-    }
-
-    .card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 22px;
-    }
-
-    .card h3 {
-      color: var(--white);
-      font-size: 16px;
-      margin-bottom: 8px;
-    }
-
-    .card p {
-      color: var(--muted);
-      font-size: 14px;
-    }
-
-    /* Pricing cards */
-    .price-card.featured {
-      border-color: rgba(41, 98, 255, 0.7);
-      background: linear-gradient(180deg, rgba(41, 98, 255, 0.14) 0%, var(--surface) 100%);
-    }
-
-    .price-row {
-      display: flex;
-      align-items: baseline;
-      gap: 8px;
-      margin: 12px 0 4px;
-    }
-
-    .price-num {
-      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-      font-size: 28px;
-      font-weight: 700;
-      color: var(--white);
-    }
-
-    .price-unit {
-      font-size: 13px;
-      color: var(--muted);
-    }
-
-    .save-tag {
-      display: inline-block;
-      padding: 2px 8px;
-      border-radius: 6px;
-      background: rgba(8, 153, 129, 0.2);
-      color: var(--green);
-      font-size: 11px;
-      font-weight: 700;
-      margin-left: 6px;
-    }
-
-    .feature-list {
-      list-style: none;
-      margin-top: 16px;
-      display: grid;
-      gap: 8px;
-      font-size: 14px;
-    }
-
-    .feature-list li::before {
-      content: "✓ ";
-      color: var(--green);
-      font-weight: 700;
-    }
-
-    /* Compliance / Read-Only Notice */
     .notice {
       background: rgba(8, 153, 129, 0.08);
       border: 1px solid rgba(8, 153, 129, 0.35);
@@ -262,8 +145,9 @@
       font-size: 14px;
       color: var(--text);
     }
-
     .notice strong { color: var(--white); }
+
+    .social-row { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 14px; }
 
     footer {
       border-top: 1px solid var(--border);
@@ -273,12 +157,7 @@
       color: var(--muted);
     }
 
-    .footer-inner {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      gap: 16px;
-    }
+    .footer-inner { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px; }
   </style>
 </head>
 <body>
@@ -290,41 +169,38 @@
       </a>
       <nav class="nav-links">
         <a href="#features">Features</a>
-        <a href="#pricing">Pricing</a>
+        <a href="#creator">Creator</a>
         <a href="./privacy.html">Privacy Policy</a>
-        <a href="#contact">Support</a>
       </nav>
     </div>
   </header>
 
   <main class="container">
-    <!-- Hero -->
     <section class="hero">
-      <div class="pill">Chrome Manifest V3 · 100% Local-First · Read-Only</div>
+      <div class="pill">100% Free Forever · Chrome Manifest V3 · Local-First</div>
       <h1>Local-First Trade Journal &amp; Risk Calculator for TradingView</h1>
       <p>
         Log manual trades with WebP chart snapshots in seconds, calculate exact position sizes
-        across FX, metals, indices, and crypto, monitor daily drawdown limits, and analyze your
-        historical logs — all stored privately in your own browser.
+        across FX, metals, indices, and crypto, monitor daily drawdown limits, and run local
+        Monte Carlo analytics — completely free and stored privately in your own browser.
       </p>
       <div class="cta-row">
-        <a href="#pricing" class="btn btn-primary">Start 30-Day Free Pro Trial</a>
+        <a href="#creator" class="btn btn-primary">Follow @simic23</a>
         <a href="./privacy.html" class="btn btn-secondary">Read Privacy Policy</a>
       </div>
     </section>
 
-    <!-- Features -->
     <section id="features">
-      <h2>Built for Disciplined Journaling &amp; Risk Review</h2>
+      <h2>Everything Unlocked — 100% Free Forever</h2>
       <p class="section-sub">
-        Zero external backend servers for your journal data. Everything runs directly in Chrome.
+        Zero subscriptions, zero backend servers, and zero telemetry. Everything runs directly in Chrome.
       </p>
       <div class="grid-3">
         <div class="card">
           <h3>3-Second Trade Clipper</h3>
           <p>
             Capture your TradingView chart as a compressed local WebP screenshot, record entry,
-            stop loss, take profit, setup tags, emotions, and pre-trade checklist rules.
+            stop loss, take profit, setup tags, emotion tags, and your pre-trade checklist.
           </p>
         </div>
         <div class="card">
@@ -335,17 +211,17 @@
           </p>
         </div>
         <div class="card">
-          <h3>Daily Drawdown &amp; Consistency Guard</h3>
+          <h3>Unlimited Accounts &amp; Daily Guard</h3>
           <p>
-            Track daily realized PnL against your own account limits and reset timezone, with
-            optional 1-click presets for common evaluation account rules.
+            Track daily realized PnL across unlimited account profiles with custom reset timezones
+            and optional 1-click evaluation account presets.
           </p>
         </div>
         <div class="card">
-          <h3>Local Browser Price Alerts</h3>
+          <h3>Unlimited Local Price Alerts</h3>
           <p>
             Arm price-cross and price-zone alerts evaluated locally while your chart is open,
-            with Chrome notifications, sound chimes, and optional BYOK Telegram/Discord delivery.
+            with Chrome notifications, sound chimes, and optional BYOK Telegram/Discord webhooks.
           </p>
         </div>
         <div class="card">
@@ -358,60 +234,13 @@
         <div class="card">
           <h3>Monte Carlo &amp; Session Analytics</h3>
           <p>
-            Run 1,000-iteration local Monte Carlo simulations, slippage stress tests, and
+            Run 1,000-iteration local Monte Carlo resampling, slippage stress tests, and
             session/weekday heatmaps on your own historical trade logs or Strategy Tester CSVs.
           </p>
         </div>
       </div>
     </section>
 
-    <!-- Pricing -->
-    <section id="pricing">
-      <h2>Simple, Transparent Pricing</h2>
-      <p class="section-sub">
-        Start free forever, or try ChartPulse Pro free for 30 days. Your local data is never locked
-        or deleted if you cancel.
-      </p>
-      <div class="grid-2">
-        <div class="card price-card">
-          <h3>ChartPulse Free</h3>
-          <div class="price-row">
-            <span class="price-num">€0</span>
-            <span class="price-unit">forever</span>
-          </div>
-          <p>Everything you need for daily local-first trade journaling.</p>
-          <ul class="feature-list">
-            <li>Unlimited trades in local IndexedDB journal</li>
-            <li>1 active trading account profile</li>
-            <li>Up to 5 active local browser price alerts</li>
-            <li>Position size calculator &amp; Daily Drawdown Guard</li>
-            <li>Broker CSV import, CSV export &amp; full local JSON backup</li>
-          </ul>
-        </div>
-
-        <div class="card price-card featured">
-          <h3>ChartPulse Pro <span class="save-tag">30-Day Free Trial</span></h3>
-          <div class="price-row">
-            <span class="price-num">€12.99</span>
-            <span class="price-unit">/ month (+ VAT where applicable)</span>
-          </div>
-          <div class="price-row" style="margin-top: 2px;">
-            <span class="price-num" style="font-size: 20px;">€99.99</span>
-            <span class="price-unit">/ year (+ VAT) <span class="save-tag">Save 36%</span></span>
-          </div>
-          <p>For active traders managing multiple accounts and deep statistical review.</p>
-          <ul class="feature-list">
-            <li>Unlimited trading accounts &amp; unlimited local alerts</li>
-            <li>1,000-run local Monte Carlo &amp; Slippage Stress testing</li>
-            <li>Prop Challenge Simulator &amp; Multi-Strategy Compare</li>
-            <li>BYOK integrations: Notion, Google Sheets, Telegram &amp; Discord</li>
-            <li>License activation on up to 2 Chrome browsers (Polar checkout)</li>
-          </ul>
-        </div>
-      </div>
-    </section>
-
-    <!-- Transparency & Compliance Notice -->
     <section>
       <div class="notice">
         <strong>Important Software Notice:</strong> ChartPulse is strictly a read-only personal
@@ -423,32 +252,30 @@
       </div>
     </section>
 
-    <!-- Contact / Support -->
-    <section id="contact">
-      <h2>Support &amp; Billing</h2>
+    <section id="creator">
+      <h2>Built by Ivan (@simic23)</h2>
       <p class="section-sub">
-        Questions about ChartPulse, bug reports, or license/subscription assistance? Reach out
-        anytime:
+        Follow along for ChartPulse updates, feature requests, and upcoming developer &amp; trading tools:
       </p>
       <div class="card">
         <p style="color: var(--text);">
-          <strong>Support Email:</strong>
-          <a href="mailto:i.simic023@gmail.com">i.simic023@gmail.com</a>
+          <strong>Connect &amp; Support:</strong> Reach out via GitHub, Telegram, or Discord (<code>@simic23</code>).
         </p>
-        <p style="margin-top: 8px;">
-          Payments, invoices, VAT handling, and subscription management are processed securely by
-          <strong>Polar</strong> (Merchant of Record).
-        </p>
+        <div class="social-row">
+          <a href="https://github.com/simic23" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">GitHub · @simic23</a>
+          <a href="https://t.me/simic23" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">Telegram · @simic23</a>
+          <span class="btn btn-secondary" style="cursor: default;">Discord · @simic23</span>
+        </div>
       </div>
     </section>
   </main>
 
   <footer>
     <div class="container footer-inner">
-      <div>© 2026 ChartPulse · Independent local-first Chrome extension</div>
+      <div>© 2026 ChartPulse · 100% Free Local-First Chrome Extension</div>
       <div style="display: flex; gap: 18px;">
         <a href="./privacy.html">Privacy Policy</a>
-        <a href="mailto:i.simic023@gmail.com">i.simic023@gmail.com</a>
+        <a href="https://github.com/simic23" target="_blank" rel="noopener noreferrer">GitHub (@simic23)</a>
       </div>
     </div>
   </footer>
