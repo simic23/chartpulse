@@ -378,12 +378,20 @@
 
     @media (max-width: 860px) {
       .guide-layout {
-        grid-template-columns: 1fr;
+        grid-template-columns: minmax(0, 1fr);
         gap: 24px;
         padding-top: 24px;
       }
       .toc { position: static; }
       .nav-links { gap: 14px; font-size: 13px; }
+    }
+
+    code { overflow-wrap: anywhere; }
+    pre code { overflow-wrap: normal; }
+
+    @media (max-width: 480px) {
+      .nav { flex-wrap: wrap; row-gap: 8px; }
+      .nav-links { flex-wrap: wrap; gap: 6px 12px; font-size: 12px; }
     }
   </style>
 </head>
@@ -602,7 +610,7 @@
         <section id="alerts" class="guide-section">
           <h2>7. Local Price &amp; Zone Alerts</h2>
           <p>
-            Create unlimited local price-cross (<code>Cross Above</code>, <code>Cross Below</code>) and price-zone (<code>Enter Zone</code>) alerts in the <strong>Alerts</strong> tab:
+            Create unlimited local price-cross (<code>Cross Above</code>, <code>Cross Below</code>) and price-zone (<code>Price Zone</code>) alerts in the <strong>Alerts</strong> tab:
           </p>
           <ul>
             <li>Click <strong>New Price / Zone Alert</strong> and use <strong>Grab Chart</strong> to pull the active TradingView symbol and live price in one click.</li>
@@ -635,7 +643,11 @@
               </tr>
               <tr>
                 <td><code>off</code></td>
-                <td>Channel toggle is disabled for this alert (or Sound is muted).</td>
+                <td>Real alerts only: the Telegram or Discord toggle is switched off for that alert. Test Alert always tries every channel, so it never shows <code>off</code> for Telegram or Discord.</td>
+              </tr>
+              <tr>
+                <td><code>Browser blocked</code></td>
+                <td>Chrome did not show the desktop notification. Allow notifications for Chrome in your operating system settings (macOS: System Settings → Notifications → Google Chrome).</td>
               </tr>
               <tr>
                 <td><code>FAILED — reason</code></td>
@@ -680,10 +692,10 @@
             <tbody>
               <tr><td><code>Symbol</code></td><td><strong>Title</strong></td><td>Ticker symbol (e.g. <code>XAUUSD</code>)</td></tr>
               <tr><td><code>Direction</code></td><td><strong>Select</strong></td><td><code>LONG</code> or <code>SHORT</code></td></tr>
-              <tr><td><code>Session</code></td><td><strong>Select</strong></td><td>Trading session (e.g. <code>London</code>, <code>New York</code>, <code>Asia</code>)</td></tr>
+              <tr><td><code>Session</code></td><td><strong>Select</strong></td><td>Trading session: <code>ASIA</code>, <code>LONDON</code>, or <code>NEW_YORK</code> (UTC)</td></tr>
               <tr><td><code>Outcome</code></td><td><strong>Select</strong></td><td><code>OPEN</code>, <code>WIN</code>, <code>LOSS</code>, or <code>BE</code></td></tr>
               <tr><td><code>Setup</code></td><td><strong>Text</strong> (Rich Text)</td><td>Selected setup tag</td></tr>
-              <tr><td><code>Emotion</code></td><td><strong>Select</strong></td><td>Selected psychology / emotion tag</td></tr>
+              <tr><td><code>Emotion</code></td><td><strong>Select</strong></td><td>Selected psychology / emotion tag (left empty if none)</td></tr>
               <tr><td><code>Entry</code></td><td><strong>Number</strong></td><td>Entry price</td></tr>
               <tr><td><code>PlannedRR</code></td><td><strong>Number</strong></td><td>Planned Risk-to-Reward ratio</td></tr>
               <tr><td><code>PnL</code></td><td><strong>Number</strong></td><td>Realized PnL in USD (<code>0</code> while open)</td></tr>
