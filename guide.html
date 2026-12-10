@@ -1,0 +1,854 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>User Guide — ChartPulse</title>
+  <meta
+    name="description"
+    content="Complete User Guide for ChartPulse: setup, Mini-Dock, 3-Second Trade Clipper, Journal analytics, Monte Carlo backtesting, local alerts, BYOK integrations, and backups."
+  />
+  <style>
+    :root {
+      --bg: #131722;
+      --surface: #1e222d;
+      --surface-hover: #2a2e39;
+      --border: #363a45;
+      --accent: #2962ff;
+      --accent-hover: #1e53e5;
+      --green: #089981;
+      --amber: #ff9800;
+      --red: #f23645;
+      --text: #d1d4dc;
+      --muted: #8a8f9e;
+      --white: #ffffff;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a { color: #5b8cff; text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    .container { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
+
+    header {
+      border-bottom: 1px solid var(--border);
+      background: rgba(19, 23, 34, 0.92);
+      position: sticky;
+      top: 0;
+      backdrop-filter: blur(8px);
+      z-index: 20;
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 64px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      font-size: 18px;
+      color: var(--white);
+      letter-spacing: -0.02em;
+    }
+
+    .brand:hover { text-decoration: none; }
+
+    .brand-badge {
+      width: 28px;
+      height: 28px;
+      border-radius: 7px;
+      background: var(--accent);
+      display: grid;
+      place-items: center;
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--white);
+    }
+
+    .nav-links { display: flex; gap: 22px; font-size: 14px; }
+    .nav-links a { color: var(--text); }
+    .nav-links a:hover, .nav-links a.active { color: var(--white); text-decoration: none; }
+
+    .guide-layout {
+      display: grid;
+      grid-template-columns: 240px minmax(0, 1fr);
+      gap: 40px;
+      padding: 36px 0 72px;
+      align-items: start;
+    }
+
+    .toc {
+      position: sticky;
+      top: 88px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 18px;
+    }
+
+    .toc-title {
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+      margin-bottom: 12px;
+    }
+
+    .toc ol {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      font-size: 13px;
+    }
+
+    .toc a {
+      display: block;
+      padding: 4px 8px;
+      border-radius: 6px;
+      color: var(--text);
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+
+    .toc a:hover {
+      background: var(--surface-hover);
+      color: var(--white);
+      text-decoration: none;
+    }
+
+    .content { min-width: 0; }
+
+    .pill {
+      display: inline-block;
+      padding: 4px 12px;
+      border-radius: 999px;
+      border: 1px solid rgba(8, 153, 129, 0.45);
+      background: rgba(8, 153, 129, 0.14);
+      color: #34d399;
+      font-size: 12px;
+      font-weight: 600;
+      margin-bottom: 14px;
+    }
+
+    h1 {
+      font-size: clamp(28px, 4vw, 38px);
+      line-height: 1.18;
+      color: var(--white);
+      letter-spacing: -0.025em;
+      margin-bottom: 12px;
+    }
+
+    .lead {
+      color: var(--muted);
+      font-size: 16px;
+      margin-bottom: 32px;
+      max-width: 720px;
+    }
+
+    .guide-section {
+      padding-top: 32px;
+      margin-top: 32px;
+      border-top: 1px solid var(--border);
+      scroll-margin-top: 84px;
+    }
+
+    .guide-section:first-of-type {
+      margin-top: 0;
+      padding-top: 8px;
+      border-top: none;
+    }
+
+    h2 {
+      font-size: 22px;
+      color: var(--white);
+      margin-bottom: 12px;
+      letter-spacing: -0.02em;
+    }
+
+    h3 {
+      font-size: 16px;
+      color: var(--white);
+      margin: 22px 0 8px;
+    }
+
+    p { margin-bottom: 12px; font-size: 15px; }
+
+    ul, ol.steps {
+      padding-left: 22px;
+      margin-bottom: 14px;
+      font-size: 15px;
+    }
+
+    li { margin-bottom: 6px; }
+
+    kbd {
+      display: inline-block;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--white);
+      background: #2a2e39;
+      border: 1px solid #4c5263;
+      border-bottom-width: 2px;
+      border-radius: 5px;
+      padding: 1px 6px;
+    }
+
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 13px;
+      background: rgba(255, 255, 255, 0.06);
+      padding: 2px 6px;
+      border-radius: 4px;
+      color: #a8c7fa;
+    }
+
+    pre {
+      background: #0d1018;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 16px;
+      overflow-x: auto;
+      margin: 14px 0 18px;
+      line-height: 1.5;
+    }
+
+    pre code {
+      background: none;
+      padding: 0;
+      color: #d1d4dc;
+      font-size: 12.5px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 18px 20px;
+      margin: 16px 0;
+    }
+
+    .callout {
+      border-radius: 10px;
+      padding: 14px 18px;
+      margin: 16px 0;
+      font-size: 14px;
+    }
+
+    .callout-info {
+      background: rgba(41, 98, 255, 0.1);
+      border: 1px solid rgba(41, 98, 255, 0.35);
+    }
+
+    .callout-warn {
+      background: rgba(255, 152, 0, 0.1);
+      border: 1px solid rgba(255, 152, 0, 0.38);
+    }
+
+    .callout-green {
+      background: rgba(8, 153, 129, 0.1);
+      border: 1px solid rgba(8, 153, 129, 0.38);
+    }
+
+    .callout strong { color: var(--white); }
+
+    .badge-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin: 12px 0 16px;
+    }
+
+    .status-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 11px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 600;
+      border: 1px solid var(--border);
+    }
+
+    .status-green { background: rgba(8, 153, 129, 0.16); border-color: rgba(8, 153, 129, 0.5); color: #34d399; }
+    .status-amber { background: rgba(255, 152, 0, 0.16); border-color: rgba(255, 152, 0, 0.5); color: #ffb74d; }
+    .status-red { background: rgba(242, 54, 69, 0.16); border-color: rgba(242, 54, 69, 0.5); color: #ff6b78; }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 14px 0 18px;
+      font-size: 14px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      overflow: hidden;
+    }
+
+    th, td {
+      text-align: left;
+      padding: 10px 14px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    th {
+      background: rgba(255, 255, 255, 0.03);
+      color: var(--white);
+      font-weight: 600;
+      font-size: 13px;
+    }
+
+    tr:last-child td { border-bottom: none; }
+
+    .figure {
+      margin: 18px 0 22px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+    }
+
+    .figure img {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+
+    .figure figcaption {
+      padding: 10px 14px;
+      font-size: 13px;
+      color: var(--muted);
+      border-top: 1px solid var(--border);
+    }
+
+    .placeholder-shot {
+      margin: 18px 0 22px;
+      background: var(--surface);
+      border: 1px dashed var(--border);
+      border-radius: 12px;
+      padding: 28px 20px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .placeholder-shot strong {
+      display: block;
+      color: var(--white);
+      font-size: 14px;
+      margin-bottom: 4px;
+    }
+
+    .faq-item {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 16px 18px;
+      margin-bottom: 12px;
+    }
+
+    .faq-item h3 { margin: 0 0 6px; font-size: 15px; }
+    .faq-item p:last-child { margin-bottom: 0; }
+
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 32px 0 48px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .footer-inner { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px; }
+
+    @media (max-width: 860px) {
+      .guide-layout {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 24px;
+        padding-top: 24px;
+      }
+      .toc { position: static; }
+      .nav-links { gap: 14px; font-size: 13px; }
+    }
+
+    code { overflow-wrap: anywhere; }
+    pre code { overflow-wrap: normal; }
+
+    @media (max-width: 480px) {
+      .nav { flex-wrap: wrap; row-gap: 8px; }
+      .nav-links { flex-wrap: wrap; gap: 6px 12px; font-size: 12px; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <a href="./" class="brand">
+        <span class="brand-badge">CP</span>
+        <span>ChartPulse</span>
+      </a>
+      <nav class="nav-links">
+        <a href="./#features">Features</a>
+        <a href="./guide.html" class="active">Guide</a>
+        <a href="./#creator">Creator</a>
+        <a href="./privacy.html">Privacy Policy</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="guide-layout">
+      <aside class="toc" aria-label="Table of Contents">
+        <div class="toc-title">On this page</div>
+        <ol>
+          <li><a href="#install">1. Install &amp; Open Side Panel</a></li>
+          <li><a href="#setup">2. First Setup &amp; Risk Rules</a></li>
+          <li><a href="#minidock">3. Mini-Dock &amp; Risk Popover</a></li>
+          <li><a href="#clipper">4. Trade Clipper &amp; Closing Trades</a></li>
+          <li><a href="#journal">5. Journal Analytics</a></li>
+          <li><a href="#backtest">6. Backtest &amp; Monte Carlo</a></li>
+          <li><a href="#alerts">7. Local Price &amp; Zone Alerts</a></li>
+          <li><a href="#byok">8. BYOK Integrations</a></li>
+          <li><a href="#backup">9. Backup &amp; Restore</a></li>
+          <li><a href="#privacy">10. Privacy &amp; About</a></li>
+          <li><a href="#faq">11. FAQ &amp; Troubleshooting</a></li>
+        </ol>
+      </aside>
+
+      <article class="content">
+        <div class="pill">ChartPulse v1.0.0 · 100% Free Forever · Local-First</div>
+        <h1>ChartPulse User Guide</h1>
+        <p class="lead">
+          Everything you need to set up ChartPulse on TradingView, size positions accurately,
+          log trades in seconds, run local Monte Carlo simulations, and connect optional
+          bring-your-own-key (BYOK) integrations.
+        </p>
+
+        <!-- 1. INSTALL -->
+        <section id="install" class="guide-section">
+          <h2>1. Install &amp; Pin ChartPulse, Open the Side Panel</h2>
+          <ol class="steps">
+            <li>Install <strong>ChartPulse — Trade Journal &amp; Risk for TradingView</strong> from the Chrome Web Store.</li>
+            <li>Click the <strong>Extensions</strong> (puzzle piece) icon in the top-right Chrome toolbar and click the <strong>Pin</strong> icon next to ChartPulse so it stays visible.</li>
+            <li>Open any TradingView chart tab (<code>tradingview.com/chart/...</code>).</li>
+            <li>Click the pinned <strong>ChartPulse</strong> icon to open the <strong>Side Panel</strong> alongside your chart.</li>
+          </ol>
+          <div class="callout callout-info">
+            <strong>Workspace tabs:</strong> The Side Panel contains five tabs — <strong>Journal</strong>, <strong>Backtest</strong>, <strong>Alerts</strong>, <strong>Tools</strong>, and <strong>About</strong>. All features are unlocked with no account signup required.
+          </div>
+        </section>
+
+        <!-- 2. FIRST SETUP -->
+        <section id="setup" class="guide-section">
+          <h2>2. First Setup: Accounts &amp; Risk Rules</h2>
+          <p>
+            A fresh ChartPulse install starts with a clean, neutral account (balance <code>0</code>, no hard-coded prop-firm limits). Before sizing trades, configure your first account:
+          </p>
+          <ol class="steps">
+            <li>Click <strong>Setup</strong> in the Side Panel header, or open <strong>Tools → Accounts &amp; Brokers → New Account</strong>.</li>
+            <li>Choose an optional 1-click preset — <strong>FTMO</strong>, <strong>Funding Pips</strong>, <strong>FundedNext</strong>, <strong>The5ers</strong> — or select <strong>Custom</strong> to enter your own broker or personal account rules.</li>
+            <li>Enter your <strong>Account Balance</strong>, <strong>Risk per Trade (%)</strong>, <strong>Daily Loss Limit (%)</strong>, <strong>Max Drawdown (%)</strong>, optional <strong>Commission ($/lot)</strong>, and <strong>Reset Timezone</strong>.</li>
+          </ol>
+          <div class="card">
+            <strong>Why Daily Loss % and Max DD % matter:</strong>
+            <ul>
+              <li><strong>Daily Loss %</strong> activates the <strong>Daily Drawdown Guard</strong> on the Mini-Dock and Risk Popover, resetting automatically at midnight in your chosen account <code>Reset Timezone</code>. If left at <code>0</code>, the guard displays <code>UNSET</code>.</li>
+              <li><strong>Max DD %</strong> powers <strong>Risk of Ruin</strong> in Monte Carlo simulations and the <strong>Prop Challenge Simulator</strong> in the Backtest tab. If left at <code>0</code>, Monte Carlo displays <code>Set Max DD on the account</code>.</li>
+            </ul>
+          </div>
+          <p>
+            You can create unlimited accounts (live, evaluation, funded, or demo) and switch between them anytime using the account dropdown in the Side Panel header. Want to explore first? Go to <strong>Tools → Demo Data</strong> and click <strong>Load Demo Data</strong>, then clear it whenever you are ready.
+          </p>
+        </section>
+
+        <!-- 3. MINI-DOCK & RISK POPOVER -->
+        <section id="minidock" class="guide-section">
+          <h2>3. Mini-Dock on the Chart &amp; Risk Popover</h2>
+          <p>
+            When a TradingView chart is open, ChartPulse mounts a lightweight, strictly read-only floating <strong>Mini-Dock</strong> above the chart. Drag it by the handle on the left, or show/hide it anytime with <kbd>Alt+Shift+H</kbd> (Mac: <kbd>⌥⇧H</kbd>).
+          </p>
+          <ul>
+            <li><strong>Clip (<kbd>Alt+Shift+S</kbd> / <kbd>⌥⇧S</kbd>):</strong> Opens the 3-Second Trade Clipper with a clean chart screenshot.</li>
+            <li><strong>Risk Pill:</strong> Shows your configured risk and calculated position size (e.g. <code>1% ($1,000) → 1.00 lots</code>), or <code>Set SL</code> / <code>Set account</code> if Stop Loss or Balance is not yet set. Click it to open the <strong>Risk Popover</strong>.</li>
+            <li><strong>Market Session Pill:</strong> Displays the current UTC session (<code>Asia</code>, <code>London Open</code>, <code>NY Open</code>, or <code>Off-hours</code>).</li>
+            <li><strong>Copy Chart Card (<kbd>Alt+Shift+C</kbd> / <kbd>⌥⇧C</kbd>):</strong> Copies a clean branded chart snapshot card to your clipboard.</li>
+            <li><strong>Panel:</strong> Opens or focuses the Chrome Side Panel.</li>
+          </ul>
+
+          <h3>Risk Popover &amp; Daily Guard Colors</h3>
+          <p>
+            Click the Risk Pill on the Mini-Dock to adjust your risk percentage, enter or inspect Stop Loss, view Net Breakeven (after commissions), copy the calculated lot size in 1 click, and check your <strong>Daily Drawdown Guard</strong> and <strong>Anti-Tilt Guard</strong>.
+          </p>
+          <div class="badge-row">
+            <span class="status-badge status-green">Green (SAFE): &lt; 50% of Daily Loss used</span>
+            <span class="status-badge status-amber">Amber (CAUTION): 50%–80% of Daily Loss used</span>
+            <span class="status-badge status-red">Red (DANGER): &gt; 80% of Daily Loss used</span>
+          </div>
+          <p>
+            Lot sizing always rounds <strong>down (floor)</strong> to the instrument's lot step so you never exceed your intended risk. If the calculated size falls below the instrument's minimum lot (e.g. <code>0.01</code>), ChartPulse returns <code>0</code> and warns you rather than silently rounding up. For cross-currency pairs (such as <code>GBPJPY</code> or <code>EURGBP</code> on a USD account), enter or confirm the quote-to-account FX rate directly in the popover. Custom broker contract sizes can be configured in <strong>Tools → Instrument Specs</strong>.
+          </p>
+
+          <figure class="figure">
+            <img
+              src="./assets/screenshot-1-journal-dock-1280x800.png"
+              alt="ChartPulse Mini-Dock, Risk Popover, and Journal tab on TradingView XAUUSD 15m chart"
+            />
+            <figcaption>
+              TradingView XAUUSD 15m chart with Long Position Tool, floating Mini-Dock, Risk Popover (lot sizing &amp; Daily Drawdown Guard), and the Journal Side Panel.
+            </figcaption>
+          </figure>
+        </section>
+
+        <!-- 4. TRADE CLIPPER -->
+        <section id="clipper" class="guide-section">
+          <h2>4. 3-Second Trade Clipper &amp; Closing a Trade</h2>
+          <p>
+            Press <kbd>Alt+Shift+S</kbd> (Mac: <kbd>⌥⇧S</kbd>) or click <strong>Clip</strong> on the Mini-Dock to open the <strong>3-Second Trade Clipper</strong>. ChartPulse temporarily hides the Mini-Dock for two animation frames, captures a clean WebP chart screenshot locally, and restores the UI.
+          </p>
+          <ol class="steps">
+            <li><strong>Auto-fill from TradingView:</strong> ChartPulse reads the visible symbol, timeframe, and live price. If you have a TradingView <strong>Long Position</strong> or <strong>Short Position</strong> tool on your chart, double-click it right before pressing <kbd>Alt+Shift+S</kbd> to auto-populate Entry, Stop Loss, and Take Profit.</li>
+            <li><strong>Validate &amp; Size:</strong> Confirm direction (<code>LONG</code> requires <code>SL &lt; Entry &lt; TP</code>; <code>SHORT</code> requires <code>SL &gt; Entry &gt; TP</code>), check the planned R:R and calculated lot size.</li>
+            <li><strong>Tag &amp; Check:</strong> Select your <strong>Setup Tag</strong>, <strong>Psychology</strong> emotion tag, <strong>Outcome</strong> (<code>Open</code>, <code>Win</code>, <code>Loss</code>, or <code>BE</code>), check off items in your <strong>Pre-Trade Checklist</strong>, and add <strong>Execution Notes</strong>. You can add custom setups, emotions, and rules right inside the modal or in <strong>Tools</strong>.</li>
+            <li><strong>Save &amp; Sync:</strong> Click <strong>Save &amp; Sync</strong>. The trade and WebP screenshot are saved immediately in local IndexedDB (and synced to Notion if configured).</li>
+          </ol>
+
+          <h3>Closing an Open Trade</h3>
+          <p>
+            Open the <strong>Journal</strong> tab in the Side Panel and click any trade card to open the <strong>Trade Detail Editor</strong>. Change the outcome from <code>Open</code> to <code>Win</code>, <code>Loss</code>, or <code>BE</code>, enter your actual <strong>Exit Price</strong> and optional <strong>Commission / Swap</strong>, and save. ChartPulse calculates exact realized R and net PnL from your lot size and instrument spec, and records the <code>closedAt</code> timestamp so Daily Drawdown reflects the day the trade was closed.
+          </p>
+
+          <figure class="figure">
+            <img
+              src="./assets/screenshot-2-trade-clipper-1280x800.png"
+              alt="ChartPulse 3-Second Trade Clipper modal populated with XAUUSD Entry, Stop Loss, Take Profit, and WebP chart preview"
+            />
+            <figcaption>
+              3-Second Trade Clipper (Alt+Shift+S) — auto-populated Entry, Stop Loss, Take Profit, planned R:R, exact lot size, WebP chart snapshot, setup/emotion tags, and Pre-Trade Checklist.
+            </figcaption>
+          </figure>
+        </section>
+
+        <!-- 5. JOURNAL ANALYTICS -->
+        <section id="journal" class="guide-section">
+          <h2>5. Journal Analytics</h2>
+          <p>
+            The <strong>Journal</strong> tab analyzes closed trades for the selected account and updates live as you log or edit trades:
+          </p>
+          <ul>
+            <li><strong>Equity Curve &amp; KPIs:</strong> Toggle between dollar (<code>$</code>) and R-multiple (<code>R</code>) views alongside net PnL, win rate, profit factor, and expectancy.</li>
+            <li><strong>ChartPulse Score (0–100):</strong> Composite performance score with a 5-axis radar covering <strong>Win Rate</strong>, <strong>Profit Factor</strong>, <strong>Avg W/L</strong>, <strong>Discipline</strong>, and <strong>Consistency</strong>.</li>
+            <li><strong>When Do You Make Money?:</strong> Weekday (Mon–Fri) and UTC session (Asia, London, New York) edge breakdown, plus average MAE, MFE, and profit left on the table.</li>
+            <li><strong>Cost of Mistakes:</strong> Quantifies how much PnL and R-multiples each mistake tag costs you, with custom mistake lists and click-to-filter support.</li>
+            <li><strong>Export CSV &amp; MCP JSON:</strong> Export your filtered journal as a formula-safe CSV (neutralizing spreadsheet injection prefixes) or a compact, low-token <strong>MCP JSON</strong> (schema v1.0.0) ready for external AI coaching or custom scripts. You can also import broker CSV exports (EU semicolon/comma decimals, US dates, MT4/MT5 timestamps) with automatic duplicate detection.</li>
+          </ul>
+        </section>
+
+        <!-- 6. BACKTEST & MONTE CARLO -->
+        <section id="backtest" class="guide-section">
+          <h2>6. Backtest &amp; Monte Carlo</h2>
+          <p>
+            Open the <strong>Backtest</strong> tab and switch between three data sources at the top:
+          </p>
+          <ul>
+            <li><strong>Tester:</strong> Click <strong>Import TV Strategy Tester CSV</strong> after exporting from TradingView (<code>Strategy Tester → Export → List of Trades (CSV)</code>). Pick the date format and timezone of your export.</li>
+            <li><strong>Replay:</strong> Analyze trades logged in Replay mode.</li>
+            <li><strong>Live:</strong> Run diagnostics and Monte Carlo directly on your closed Live journal trades.</li>
+          </ul>
+
+          <h3>Stress Testing &amp; Diagnostics</h3>
+          <ul>
+            <li><strong>Slippage &amp; Fees Stress Test:</strong> Drag the slider from <code>0.00R (Raw)</code> to <code>0.25R (Harsh)</code> to subtract realistic execution friction from every trade in real time.</li>
+            <li><strong>Institutional Diagnostics:</strong> Expectancy, SQN rating, Recovery factor, Profit Factor, Avg Win / Loss, Max Win/Loss Streaks, <strong>R-Multiple Distribution</strong> histogram, <strong>In-Sample vs Out-of-Sample</strong> stability check, and <strong>Session &amp; Day Heatmap</strong>.</li>
+          </ul>
+
+          <h3>Monte Carlo (1,000 Runs): Static vs Trailing Drawdown</h3>
+          <p>
+            ChartPulse resamples your closed trade R-multiples locally across 1,000 randomized sequences and plots the <strong>P95 Best</strong>, <strong>P50 Median</strong>, and <strong>P5 Tail</strong> equity paths. Use the <strong>Risk / Trade</strong> slider (<code>0.25%</code> to <code>2.00%</code>) and choose the <strong>Max DD rule</strong> matching your account:
+          </p>
+          <ul>
+            <li><strong>Static (<code>from start</code> — default):</strong> Measures maximum loss below your starting balance (used by FTMO, Funding Pips, FundedNext, The5ers, and most static evaluations). Displays <strong>95% Max Loss</strong>.</li>
+            <li><strong>Trailing (<code>from peak</code>):</strong> Measures peak-to-trough drawdown from the highest equity peak reached (used by trailing-drawdown accounts). Displays <strong>95% Max DD</strong>.</li>
+            <li><strong>Median Ret:</strong> The median (50th percentile) final return across all 1,000 runs.</li>
+            <li><strong>Risk of Ruin:</strong> Percentage of simulated runs that breach your account's <strong>Max Drawdown %</strong>.</li>
+          </ul>
+          <div class="callout callout-warn">
+            <strong>Requirements:</strong> Monte Carlo and the Prop Challenge Simulator require <strong>at least 20 closed trades</strong> (so results are statistically meaningful — ChartPulse never invents synthetic trades). To compute <strong>Risk of Ruin</strong> and <strong>Prop Challenge Simulator</strong> pass rates, set a non-zero <strong>Max Drawdown %</strong> (and Daily Loss % for the challenge simulator) on your active account.
+          </div>
+
+          <h3>Prop Challenge Simulator &amp; Multi-Strategy Compare</h3>
+          <p>
+            Below Monte Carlo, the <strong>Prop Challenge Simulator</strong> estimates pass probability, fail rate, and expected trading days across <code>0.25%</code>, <code>0.5%</code>, and <code>1%</code> risk levels for <code>+5%</code>, <code>+8%</code>, and <code>+10%</code> profit targets using your account's Daily Loss and Max DD rules. In Tester mode, use the <strong>All Strategies Leaderboard</strong> and <strong>Version Compare</strong> to compare multiple imported strategy versions side by side.
+          </p>
+
+          <figure class="figure">
+            <img
+              src="./assets/screenshot-3-backtest-montecarlo-1280x800.png"
+              alt="ChartPulse Backtest tab showing Institutional Diagnostics, Session Heatmap, Monte Carlo with Static drawdown rule, and Prop Challenge Simulator"
+            />
+            <figcaption>
+              Backtest tab — Strategy Tester CSV import, Slippage &amp; Fees Stress Test, Institutional Diagnostics, Session &amp; Day Heatmap, Monte Carlo (1,000 runs, Static Max DD rule), and Prop Challenge Simulator.
+            </figcaption>
+          </figure>
+        </section>
+
+        <!-- 7. ALERTS -->
+        <section id="alerts" class="guide-section">
+          <h2>7. Local Price &amp; Zone Alerts</h2>
+          <p>
+            Create unlimited local price-cross (<code>Cross Above</code>, <code>Cross Below</code>) and price-zone (<code>Price Zone</code>) alerts in the <strong>Alerts</strong> tab:
+          </p>
+          <ul>
+            <li>Click <strong>New Price / Zone Alert</strong> and use <strong>Grab Chart</strong> to pull the active TradingView symbol and live price in one click.</li>
+            <li>For any open trade in your journal, use the <strong>Watch Open Trades</strong> section to arm <strong>+TP</strong>, <strong>+SL</strong>, or <strong>+BE</strong> alerts in one click.</li>
+            <li>Alerts trigger native Chrome notifications, an audio chime, and optional BYOK Telegram or Discord messages.</li>
+          </ul>
+          <div class="callout callout-info">
+            <strong>Important:</strong> Alerts are checked locally while a TradingView chart with that symbol is open. ChartPulse has no cloud server watching prices when Chrome or that symbol's chart tab is closed.
+          </div>
+
+          <h3>Using Test Alert &amp; Reading Status Messages</h3>
+          <p>
+            Click <strong>Test Alert</strong> at the top of the Alerts tab to verify sound, browser notifications, and any configured BYOK webhooks. The status banner reports each channel:
+          </p>
+          <table>
+            <thead>
+              <tr>
+                <th>Status</th>
+                <th>Meaning</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><code>OK</code></td>
+                <td>Channel succeeded (e.g. <code>Sound OK</code>, <code>Browser OK</code>, <code>TG OK</code>, <code>Discord OK</code>).</td>
+              </tr>
+              <tr>
+                <td><code>not set</code></td>
+                <td>No token/webhook URL is saved for that channel in <strong>Tools → BYOK Integrations</strong>.</td>
+              </tr>
+              <tr>
+                <td><code>off</code></td>
+                <td>Real alerts only: the Telegram or Discord toggle is switched off for that alert. Test Alert always tries every channel, so it never shows <code>off</code> for Telegram or Discord.</td>
+              </tr>
+              <tr>
+                <td><code>Browser blocked</code></td>
+                <td>Chrome did not show the desktop notification. Allow notifications for Chrome in your operating system settings (macOS: System Settings → Notifications → Google Chrome).</td>
+              </tr>
+              <tr>
+                <td><code>FAILED — reason</code></td>
+                <td>The request failed (for example, missing Chrome host permission, invalid bot token/chat ID, HTTP 401/404, or network error). Check the reason after the dash.</td>
+              </tr>
+            </tbody>
+          </table>
+
+          <figure class="figure">
+            <img
+              src="./assets/screenshot-4-risk-alerts-1280x800.png"
+              alt="ChartPulse Risk Popover and Alerts tab with Watch Open Trades and active XAUUSD zone alert"
+            />
+            <figcaption>
+              Risk Popover with Daily Drawdown Guard alongside the Alerts tab showing 1-click Watch Open Trades (+TP/+SL/+BE), active XAUUSD zone &amp; price alerts, and the TV Webhook JSON Builder.
+            </figcaption>
+          </figure>
+        </section>
+
+        <!-- 8. BYOK INTEGRATIONS -->
+        <section id="byok" class="guide-section">
+          <h2>8. Optional BYOK Integrations</h2>
+          <p>
+            All integrations in <strong>Tools → BYOK Integrations</strong> are 100% optional and send data directly from your browser to the service you configure — zero intermediary servers.
+          </p>
+
+          <h3>Notion (Trade Sync)</h3>
+          <ol class="steps">
+            <li>Go to <a href="https://www.notion.so/my-integrations" target="_blank" rel="noopener noreferrer">notion.so/my-integrations</a>, create a new <strong>Internal Integration</strong>, and copy its <strong>Integration Token</strong>.</li>
+            <li>Create a Notion database with the exact columns and property types listed below.</li>
+            <li>Open the database in Notion, click <strong><code>•••</code> (top-right) → Connections → Add connection</strong>, and select your integration. <em>Skipping this step causes a 404 error.</em></li>
+            <li>Copy the 32-character <strong>Database ID</strong> from the database URL (between the workspace slash and <code>?v=</code>) and paste both values into <strong>Tools → BYOK Integrations</strong>.</li>
+          </ol>
+          <table>
+            <thead>
+              <tr>
+                <th>Column Name (exact)</th>
+                <th>Notion Property Type</th>
+                <th>Value Sent by ChartPulse</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td><code>Symbol</code></td><td><strong>Title</strong></td><td>Ticker symbol (e.g. <code>XAUUSD</code>)</td></tr>
+              <tr><td><code>Direction</code></td><td><strong>Select</strong></td><td><code>LONG</code> or <code>SHORT</code></td></tr>
+              <tr><td><code>Session</code></td><td><strong>Select</strong></td><td>Trading session: <code>ASIA</code>, <code>LONDON</code>, or <code>NEW_YORK</code> (UTC)</td></tr>
+              <tr><td><code>Outcome</code></td><td><strong>Select</strong></td><td><code>OPEN</code>, <code>WIN</code>, <code>LOSS</code>, or <code>BE</code></td></tr>
+              <tr><td><code>Setup</code></td><td><strong>Text</strong> (Rich Text)</td><td>Selected setup tag</td></tr>
+              <tr><td><code>Emotion</code></td><td><strong>Select</strong></td><td>Selected psychology / emotion tag (left empty if none)</td></tr>
+              <tr><td><code>Entry</code></td><td><strong>Number</strong></td><td>Entry price</td></tr>
+              <tr><td><code>PlannedRR</code></td><td><strong>Number</strong></td><td>Planned Risk-to-Reward ratio</td></tr>
+              <tr><td><code>PnL</code></td><td><strong>Number</strong></td><td>Realized PnL in USD (<code>0</code> while open)</td></tr>
+            </tbody>
+          </table>
+
+          <h3>Google Sheets (Apps Script Webhook)</h3>
+          <ol class="steps">
+            <li>Create a Google Sheet with a header row (e.g. <code>Date, Symbol, Direction, Session, Outcome, Setup, Emotion, Entry, StopLoss, TakeProfit, LotSize, PlannedRR, RealizedR, PnL, Notes</code>).</li>
+            <li>Click <strong>Extensions → Apps Script</strong>, replace the editor contents with the script below, and save:</li>
+          </ol>
+          <pre><code>function doPost(e) {
+  var sheet = SpreadsheetApp.getActiveSpreadsheet().getActiveSheet();
+  var payload = JSON.parse(e.postData.contents);
+  var t = payload.trade || {};
+
+  sheet.appendRow([
+    t.closedAt || t.createdAt || new Date().toISOString(),
+    t.symbol || '',
+    t.direction || '',
+    t.session || '',
+    t.outcome || '',
+    t.setupTag || '',
+    t.emotionTag || '',
+    t.entryPrice != null ? t.entryPrice : '',
+    t.stopLoss != null ? t.stopLoss : '',
+    t.takeProfit != null ? t.takeProfit : '',
+    t.lotSize != null ? t.lotSize : '',
+    t.plannedRR != null ? t.plannedRR : '',
+    t.realizedR != null ? t.realizedR : '',
+    t.pnlUsd != null ? t.pnlUsd : 0,
+    t.notes || ''
+  ]);
+
+  return ContentService
+    .createTextOutput(JSON.stringify({ ok: true }))
+    .setMimeType(ContentService.MimeType.JSON);
+}</code></pre>
+          <ol class="steps" start="3">
+            <li>Click <strong>Deploy → New deployment → Select type: Web app</strong>.</li>
+            <li>Set <strong>Execute as: Me</strong> and <strong>Who has access: Anyone</strong>, then click <strong>Deploy</strong> and authorize the script.</li>
+            <li>Copy the Web app URL ending in <code>/exec</code> and paste it into <strong>Google Sheets Webhook URL</strong> in <strong>Tools → BYOK Integrations</strong>. You can then sync any trade from the Trade Detail Editor.</li>
+          </ol>
+
+          <h3>Telegram (Alert Notifications)</h3>
+          <ol class="steps">
+            <li>Open Telegram, message <code>@BotFather</code>, send <code>/newbot</code>, follow the prompts, and copy your <strong>Bot Token</strong>.</li>
+            <li>Open your new bot in Telegram and tap <strong>Start</strong> (or send any message like <code>hi</code>).</li>
+            <li>Open <code>https://api.telegram.org/bot&lt;YOUR_BOT_TOKEN&gt;/getUpdates</code> in your browser and copy the numeric <code>"chat": {"id": ...}</code> value (your <strong>Chat ID</strong>).</li>
+            <li>Paste both into <strong>Tools → BYOK Integrations</strong>, save, and verify with <strong>Alerts → Test Alert</strong>.</li>
+          </ol>
+
+          <h3>Discord (Alert Webhooks)</h3>
+          <ol class="steps">
+            <li>In your Discord server, go to <strong>Server Settings → Integrations → Webhooks → New Webhook</strong>.</li>
+            <li>Choose the channel for alerts and click <strong>Copy Webhook URL</strong>.</li>
+            <li>Paste the URL into <strong>Tools → BYOK Integrations</strong>, save, and verify with <strong>Alerts → Test Alert</strong>.</li>
+          </ol>
+
+          <h3>Chrome Optional Permissions &amp; Revoking Access</h3>
+          <p>
+            When you click <strong>Save</strong> in BYOK Integrations, Chrome asks you to approve host access only for the domains you filled in (<code>api.notion.com</code>, <code>script.google.com</code> / <code>script.googleusercontent.com</code>, <code>api.telegram.org</code>, or <code>discord.com</code> / <code>discordapp.com</code>).
+          </p>
+          <ul>
+            <li>If you declined the prompt earlier — or restored a backup that included API tokens — an amber banner appears at the top of the <strong>Tools</strong> tab with a <strong>Grant access</strong> button so you can approve access anytime.</li>
+            <li>To revoke optional host access later, open <code>chrome://extensions</code>, click <strong>Details</strong> on ChartPulse, and remove the site permissions you no longer use.</li>
+          </ul>
+        </section>
+
+        <!-- 9. BACKUP & RESTORE -->
+        <section id="backup" class="guide-section">
+          <h2>9. Backup &amp; Restore (Full Vault)</h2>
+          <p>
+            Because ChartPulse stores all data locally in your browser, you should export periodic backups in <strong>Tools → Full Vault Backup</strong>:
+          </p>
+          <ul>
+            <li><strong>Export Full Vault:</strong> Downloads a single <code>.chartpulse.json</code> file containing all accounts, trades, compressed WebP screenshots, backtests, alerts, custom lists (setups, emotions, mistakes, checklist rules), daily bias entries, and custom instrument specs.</li>
+            <li><strong>API Tokens Excluded by Default:</strong> The <em>Include API tokens (Notion/Telegram/Discord)</em> checkbox is <strong>unchecked by default</strong> so you can safely archive or share backups without leaking credentials.</li>
+            <li><strong>Restore Full Vault:</strong> Validates the schema and every record (files over 200 MB are rejected) and shows a confirmation dialog listing exact counts of accounts, trades, screenshots, backtests, and alerts before replacing your local data.</li>
+          </ul>
+        </section>
+
+        <!-- 10. PRIVACY & ABOUT -->
+        <section id="privacy" class="guide-section">
+          <h2>10. Privacy &amp; About</h2>
+          <p>
+            ChartPulse is strictly local-first and read-only toward TradingView. Zero backend servers, zero analytics or telemetry, zero accounts, and zero trade execution. External requests only happen if you explicitly save your own BYOK credentials and approve Chrome's optional host permission. Read the full <a href="./privacy.html">Privacy Policy</a>.
+          </p>
+          <figure class="figure">
+            <img
+              src="./assets/screenshot-5-about-free-1280x800.png"
+              alt="ChartPulse About tab showing 100% Free Forever Community Edition and creator links for @simic23"
+            />
+            <figcaption>
+              About tab — 100% Free Forever Community Edition with direct links to @simic23 (GitHub, Telegram, Discord), Website, User Guide, and Privacy Policy.
+            </figcaption>
+          </figure>
+        </section>
+
+        <!-- 11. FAQ & TROUBLESHOOTING -->
+        <section id="faq" class="guide-section">
+          <h2>11. FAQ &amp; Troubleshooting</h2>
+
+          <div class="faq-item">
+            <h3>The Mini-Dock is not visible on TradingView</h3>
+            <p>
+              Make sure you are on an active TradingView chart URL (<code>tradingview.com/chart/...</code>) — the Mini-Dock only mounts when a chart container is detected. Press <kbd>Alt+Shift+H</kbd> (Mac: <kbd>⌥⇧H</kbd>) to toggle it back on, or refresh the TradingView tab once after installing or updating ChartPulse.
+            </p>
+          </div>
+
+          <div class="faq-item">
+            <h3>A local price alert did not fire</h3>
+            <p>
+              Local alerts are evaluated only while a TradingView chart tab displaying that exact symbol is open. Check that the alert is enabled (switch toggled on) under <strong>Alerts → Active</strong>, that the symbol matches the chart (use <strong>Grab Chart</strong> to avoid typos), and note that on the very first price tick after creation an alert only records the baseline price to prevent false cross triggers.
+            </p>
+          </div>
+
+          <div class="faq-item">
+            <h3>Test Alert shows <code>TG FAILED</code> or <code>Discord FAILED</code></h3>
+            <p>
+              Check the exact reason displayed after the dash. Most common causes: (1) Chrome optional host permission was not granted — open <strong>Tools</strong> and click <strong>Grant access</strong> in the amber banner; (2) for Telegram, make sure you sent at least one message to your bot before testing and that the Chat ID is numeric; (3) for Discord, verify the webhook URL still exists in Server Settings → Integrations → Webhooks.
+            </p>
+          </div>
+
+          <div class="faq-item">
+            <h3>Notion sync returns HTTP 401 or 404</h3>
+            <p>
+              <strong>401 Unauthorized:</strong> Your Integration Token is invalid or was regenerated — copy a fresh token from <code>notion.so/my-integrations</code>.<br />
+              <strong>404 Not Found:</strong> Either the Database ID is wrong, or you haven't shared the database with your integration yet. In Notion, open the database → click <strong><code>•••</code> → Connections → Add connection</strong> and add your integration. Also confirm every column name and type matches the table in <a href="#byok">Section 8</a>.
+            </p>
+          </div>
+
+          <div class="faq-item">
+            <h3>Monte Carlo or Risk of Ruin is not showing</h3>
+            <p>
+              Monte Carlo requires <strong>at least 20 closed trades</strong> in the selected data source (Tester CSV, Replay, or Live). If the simulation runs but Risk of Ruin displays <code>Set Max DD on the account</code>, open <strong>Setup</strong> or <strong>Tools → Accounts &amp; Brokers</strong> and set a non-zero <strong>Max Drawdown %</strong> on your active account.
+            </p>
+          </div>
+        </section>
+      </article>
+    </div>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <div>© 2026 ChartPulse · 100% Free Local-First Chrome Extension</div>
+      <div style="display: flex; gap: 18px;">
+        <a href="./">Home</a>
+        <a href="./guide.html">Guide</a>
+        <a href="./privacy.html">Privacy Policy</a>
+        <a href="https://github.com/simic23" target="_blank" rel="noopener noreferrer">GitHub (@simic23)</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
