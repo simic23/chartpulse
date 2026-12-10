@@ -89,7 +89,8 @@
         <strong>Optional BYOK Integrations:</strong> Only if you enter your own credentials and
         grant Chrome's optional host permissions, the extension sends your chosen trade or alert
         payloads directly from your browser to <code>api.notion.com</code>,
-        <code>script.google.com</code>, <code>api.telegram.org</code>, or <code>discord.com</code>.
+        <code>script.google.com</code> / <code>script.googleusercontent.com</code> (Google Apps Script),
+        <code>api.telegram.org</code>, or <code>discord.com</code> / <code>discordapp.com</code>.
         ChartPulse never intercepts, logs, or proxies these credentials.
       </li>
     </ul>
@@ -101,6 +102,7 @@
       <li><code>sidePanel</code>: Displays the ChartPulse Side Panel workspace inside Chrome.</li>
       <li><code>notifications</code>: Displays local Chrome desktop notifications when a user-created price alert triggers.</li>
       <li><code>*://*.tradingview.com/*</code>: Strictly read-only access to mount the floating Mini-Dock and read visible chart symbol, timeframe, and price values. ChartPulse never executes trades or modifies TradingView accounts.</li>
+      <li><strong>Optional host permissions</strong> (<code>api.notion.com</code>, <code>script.google.com</code>, <code>script.googleusercontent.com</code>, <code>api.telegram.org</code>, <code>discord.com</code>, <code>discordapp.com</code>): Requested by Chrome only when you save your own credentials for that integration, and used only to deliver your trade or alert to the endpoint you configured. You can revoke them anytime in Chrome's extension settings.</li>
     </ul>
 
     <h2>4. Contact</h2>
