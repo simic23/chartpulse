@@ -495,10 +495,15 @@
             Lot sizing always rounds <strong>down (floor)</strong> to the instrument's lot step so you never exceed your intended risk. If the calculated size falls below the instrument's minimum lot (e.g. <code>0.01</code>), ChartPulse returns <code>0</code> and warns you rather than silently rounding up. For cross-currency pairs (such as <code>GBPJPY</code> or <code>EURGBP</code> on a USD account), enter or confirm the quote-to-account FX rate directly in the popover. Custom broker contract sizes can be configured in <strong>Tools → Instrument Specs</strong>.
           </p>
 
-          <div class="placeholder-shot">
-            <strong>TradingView Chart + Mini-Dock + Journal Screenshot</strong>
-            Live TradingView v1.0.0 capture (XAUUSD with Position Tool, Mini-Dock risk pill, and Journal equity curve) will be embedded here upon final CWS media upload.
-          </div>
+          <figure class="figure">
+            <img
+              src="./assets/screenshot-1-journal-dock-1280x800.png"
+              alt="ChartPulse Mini-Dock, Risk Popover, and Journal tab on TradingView XAUUSD 15m chart"
+            />
+            <figcaption>
+              TradingView XAUUSD 15m chart with Long Position Tool, floating Mini-Dock, Risk Popover (lot sizing &amp; Daily Drawdown Guard), and the Journal Side Panel.
+            </figcaption>
+          </figure>
         </section>
 
         <!-- 4. TRADE CLIPPER -->
@@ -519,10 +524,15 @@
             Open the <strong>Journal</strong> tab in the Side Panel and click any trade card to open the <strong>Trade Detail Editor</strong>. Change the outcome from <code>Open</code> to <code>Win</code>, <code>Loss</code>, or <code>BE</code>, enter your actual <strong>Exit Price</strong> and optional <strong>Commission / Swap</strong>, and save. ChartPulse calculates exact realized R and net PnL from your lot size and instrument spec, and records the <code>closedAt</code> timestamp so Daily Drawdown reflects the day the trade was closed.
           </p>
 
-          <div class="placeholder-shot">
-            <strong>3-Second Trade Clipper Modal Screenshot</strong>
-            Live TradingView v1.0.0 capture (Clipper modal with auto-read Entry/SL/TP, WebP preview, tags, and checklist) will be embedded here upon final CWS media upload.
-          </div>
+          <figure class="figure">
+            <img
+              src="./assets/screenshot-2-trade-clipper-1280x800.png"
+              alt="ChartPulse 3-Second Trade Clipper modal populated with XAUUSD Entry, Stop Loss, Take Profit, and WebP chart preview"
+            />
+            <figcaption>
+              3-Second Trade Clipper (Alt+Shift+S) — auto-populated Entry, Stop Loss, Take Profit, planned R:R, exact lot size, WebP chart snapshot, setup/emotion tags, and Pre-Trade Checklist.
+            </figcaption>
+          </figure>
         </section>
 
         <!-- 5. JOURNAL ANALYTICS -->
@@ -634,10 +644,15 @@
             </tbody>
           </table>
 
-          <div class="placeholder-shot">
-            <strong>Risk Popover + Alerts Tab Screenshot</strong>
-            Live TradingView v1.0.0 capture (Risk Popover with Daily Drawdown Guard + Alerts tab with active XAUUSD alerts) will be embedded here upon final CWS media upload.
-          </div>
+          <figure class="figure">
+            <img
+              src="./assets/screenshot-4-risk-alerts-1280x800.png"
+              alt="ChartPulse Risk Popover and Alerts tab with Watch Open Trades and active XAUUSD zone alert"
+            />
+            <figcaption>
+              Risk Popover with Daily Drawdown Guard alongside the Alerts tab showing 1-click Watch Open Trades (+TP/+SL/+BE), active XAUUSD zone &amp; price alerts, and the TV Webhook JSON Builder.
+            </figcaption>
+          </figure>
         </section>
 
         <!-- 8. BYOK INTEGRATIONS -->
