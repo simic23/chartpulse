@@ -387,6 +387,17 @@
     }
 
     code { overflow-wrap: anywhere; }
+
+    .cws-btn {
+      display: inline-block;
+      padding: 10px 18px;
+      border-radius: 8px;
+      background: var(--accent);
+      color: var(--white);
+      font-weight: 600;
+      font-size: 14px;
+    }
+    .cws-btn:hover { background: var(--accent-hover); color: var(--white); text-decoration: none; }
     pre code { overflow-wrap: normal; }
 
     @media (max-width: 480px) {
@@ -438,12 +449,15 @@
           log trades in seconds, run local Monte Carlo simulations, and connect optional
           bring-your-own-key (BYOK) integrations.
         </p>
+        <p>
+          <a class="cws-btn" href="https://chromewebstore.google.com/detail/chartpulse-%E2%80%94-trade-journa/hbfpclfjhmbmocgadghabgdbmglmjnmj" target="_blank" rel="noopener noreferrer">Add to Chrome — It's Free</a>
+        </p>
 
         <!-- 1. INSTALL -->
         <section id="install" class="guide-section">
           <h2>1. Install &amp; Pin ChartPulse, Open the Side Panel</h2>
           <ol class="steps">
-            <li>Install <strong>ChartPulse — Trade Journal &amp; Risk for TradingView</strong> from the Chrome Web Store.</li>
+            <li>Install <strong>ChartPulse — Trade Journal &amp; Risk for TradingView</strong> from the <a href="https://chromewebstore.google.com/detail/chartpulse-%E2%80%94-trade-journa/hbfpclfjhmbmocgadghabgdbmglmjnmj" target="_blank" rel="noopener noreferrer">Chrome Web Store</a> (click <strong>Add to Chrome</strong>).</li>
             <li>Click the <strong>Extensions</strong> (puzzle piece) icon in the top-right Chrome toolbar and click the <strong>Pin</strong> icon next to ChartPulse so it stays visible.</li>
             <li>Open any TradingView chart tab (<code>tradingview.com/chart/...</code>).</li>
             <li>Click the pinned <strong>ChartPulse</strong> icon to open the <strong>Side Panel</strong> alongside your chart.</li>

@@ -2,6 +2,7 @@
 
 Public static landing page, User Guide, and Privacy Policy for the **ChartPulse** Chrome Manifest V3 extension — 100% free, local-first trade journal, position-size calculator, daily drawdown guard, local price alerts, and Monte Carlo analytics for TradingView.
 
+- **Chrome Web Store:** [Add ChartPulse to Chrome](https://chromewebstore.google.com/detail/chartpulse-%E2%80%94-trade-journa/hbfpclfjhmbmocgadghabgdbmglmjnmj)
 - **Website (GitHub Pages):** `https://simic23.github.io/chartpulse/`
 - **User Guide:** `https://simic23.github.io/chartpulse/guide.html`
 - **Privacy Policy:** `https://simic23.github.io/chartpulse/privacy.html`
